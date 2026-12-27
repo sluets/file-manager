@@ -1,5 +1,9 @@
 # Changelog
 
+## Standalone script and build verification · 27 December 2026
+
+Updated the shell helpers to resolve the checkout from the script location. Added `build-backend.sh --tree`, switched tree validation to the pinned local rsync and taught both readers to find moved local fixtures by run directory and recorded identity. Updated the runbook and [validation evidence](file-manager/TEST-LEDGER.md#standalone-checkout-verification--27-december-2026).
+
 ## Standalone documentation · 27 December 2026
 
 Checked the standalone build and validation instructions against the scripts. Updated the design and audit proposal for the separate repository. Matched all ten historical test revisions to the same backend trees in the [public histories](HISTORY.md#historical-test-revisions). Documentation review only. No new builds or backend tests ran.

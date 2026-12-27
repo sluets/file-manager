@@ -14,7 +14,7 @@ import uuid
 
 from verifier import directory, digest_bytes, identity, manifest_digest, regular, verify, write_fixture_file, MTIME_NS
 
-spec = importlib.util.spec_from_file_location("copy_validation", Path(__file__).with_name("run-validation.py"))
+spec = importlib.util.spec_from_file_location("copy_validation", Path(__file__).resolve().with_name("run-validation.py"))
 validation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validation)
 ENGINE = validation.REPO / "target/file-manager-tree-build/release/file-manager-copy"
@@ -157,7 +157,7 @@ def run_case(run_data, journals, label, count, seed, args, log, check_identity, 
 
 
 def reread(run, saved, log):
-    data = Path(saved["data"])
+    data = validation.retained_data(run, saved)
     actual = validation.mounted_identity(data)
     old = saved["root_identity"]
     if (actual["dev"], actual["ino"]) != (old["dev"], old["ino"]):
@@ -205,7 +205,7 @@ def main():
     parser.add_argument("--drive", type=Path)
     parser.add_argument("--uuid")
     parser.add_argument("--allow-drive-writes", action="store_true")
-    parser.add_argument("--rsync", type=Path, default=Path("/usr/bin/rsync"))
+    parser.add_argument("--rsync", type=Path, default=validation.RSYNC)
     parser.add_argument("--run", type=Path)
     parser.add_argument("--counts", type=int, nargs="+", default=[1000, 10000, 50000, 100000])
     parser.add_argument("--seeds", type=int, nargs="+", default=[20261222, 20261223, 20261224])
@@ -214,7 +214,7 @@ def main():
         if args.run is None:
             parser.error("readback requires --run")
         run = args.run.resolve(strict=True)
-        if not run.is_relative_to(validation.LOG_ROOT) or not run.name.startswith("run-tree-"):
+        if run.parent != validation.LOG_ROOT or not run.name.startswith("run-tree-"):
             raise RuntimeError("expected recorded tree run directory")
         with (run / f"readback-{time.time_ns()}.jsonl").open("x") as log:
             try:
@@ -230,6 +230,8 @@ def main():
     if validation.LIBC.prctl(36, 1, 0, 0, 0) != 0:
         raise OSError("cannot become child subreaper")
     drive, info = validation.drive_root(args)
+    if not ENGINE.is_file():
+        raise RuntimeError("build the tree binary first with file-manager/build-backend.sh --tree")
     args.rsync = args.rsync.resolve(strict=True)
     if digest_bytes(args.rsync.read_bytes()) != validation.RSYNC_HASH:
         raise RuntimeError("unqualified rsync executable")

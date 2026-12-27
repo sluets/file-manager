@@ -23,6 +23,10 @@ First agree the [backend operation contract](BACKEND-CONTRACT.md) and the narrow
 
 ## Test storage and isolation
 
+### Standalone checkout
+
+Rebuild the copy and tree binaries after moving the checkout. The backend uses the compile-time manifest location to restrict journals and local fixtures to `target/file-manager-tests/`. The [home runbook](HOME-TEST-RUNBOOK.md) lists the commands. For read-back, retain the original run directory, evidence and file identities. The scripts can resolve a moved local run under the new repository root. They retain the recorded path for an external volume. See the [standalone verification](TEST-LEDGER.md#standalone-checkout-verification--27-december-2026).
+
 ### Laptop development
 
 Use dedicated writeable fixtures inside the repository. Generate all test data locally. Existing upstream experiments remain in `file-manager/.upstream/`. Backend test outputs and generated datasets should be ignored by Git (for example under `target/file-manager-tests/`). Keep test definitions, seed manifests or compact reproducer specifications and Markdown result summaries in Git. No installations or writes outside the repository are needed for this stage.

@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/.."
+CDPATH= cd -P "$(dirname "$0")/.."
 root="$PWD/file-manager/.upstream"
 package=rsync-3.5.2-3-x86_64.pkg.tar.zst
 archive_hash=189c02261bb3cfc6d7b41f8bc750ce1d6c356032e22ea7176d747e7fcc485807

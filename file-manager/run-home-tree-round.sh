@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the authorized next round only after the previous retained run has passed read-back.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+CDPATH= cd -P "$(dirname "$0")/.."
 if [[ $# != 4 ]]; then
     echo 'Usage: run-home-tree-round.sh PREVIOUS_RUN_ID MOUNT UUID SERIAL' >&2
     exit 2

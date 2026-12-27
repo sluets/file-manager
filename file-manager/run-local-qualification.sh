@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the registered local copy fixtures and audit their journals.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+CDPATH= cd -P "$(dirname "$0")/.."
 repeat=${1:-1}
 if [[ $# -gt 1 || ! $repeat =~ ^[1-9][0-9]{0,2}$ ]]; then
     echo "Usage: $0 [repetitions (1-999)]" >&2

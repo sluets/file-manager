@@ -1663,12 +1663,25 @@ def batch_readback(run_data, journals, retained, guards, log, verify_items=None)
     return bytes_hashed
 
 
+def retained_data(run, saved):
+    """Find moved local fixtures without changing the recorded evidence."""
+    recorded = Path(saved["data"])
+    if saved["drive"] is not None:
+        return recorded
+    # Only the checkout prefix may change. Both callers verify the original
+    # device and inode before reading the fixtures or accepting a remount.
+    suffix = run.relative_to(REPO) / "data"
+    if not recorded.is_absolute() or ".." in recorded.parts or recorded.parts[-len(suffix.parts):] != suffix.parts:
+        raise RuntimeError("retained local data path does not match the run directory")
+    return run / "data"
+
+
 def readback_completed_run(run):
     run = run.resolve(strict=True)
-    if not run.is_relative_to(LOG_ROOT) or not run.name.startswith("run-"):
+    if run.parent != LOG_ROOT or not run.name.startswith("run-"):
         raise RuntimeError("read-back requires a recorded repository run directory")
     saved = json.loads((run / "retained.json").read_text())
-    data = Path(saved["data"])
+    data = retained_data(run, saved)
     old_identity = saved["root_identity"]
     actual = mounted_identity(data)
     if (actual["dev"], actual["ino"]) != (old_identity["dev"], old_identity["ino"]):
@@ -1811,7 +1824,7 @@ def main():
     stop_reason = "completed requested tests"
     with (run / "events.jsonl").open("x", encoding="utf-8") as log:
         try:
-            evidence_files = [Path(__file__), REPO / "file-manager/verifier.py",
+            evidence_files = [Path(__file__).resolve(), REPO / "file-manager/verifier.py",
                               REPO / "file-manager/fixtures/copy-v1.json", REPO / "file-manager/fault-inject.c"]
             if FAULT_LIBRARY.is_file():
                 evidence_files.append(FAULT_LIBRARY)

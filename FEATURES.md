@@ -1,5 +1,11 @@
 # Verification ledger
 
+## Standalone script and build verification · 27 December 2026
+
+**Build checks** — Rust 1.90.0 locked offline copy and tree builds, formatting, strict Clippy and C compilation passed. Both binaries embed the standalone checkout path.
+
+**Local synthetic checks** — 71/71 copy cases, 71/71 history audits, five tree cases and a two-copy retained run passed. All four moved local tree runs passed independent read-back with their original manifests intact. The [test ledger](file-manager/TEST-LEDGER.md#standalone-checkout-verification--27-december-2026) records the run IDs. Physical-drive checks and release qualification remain open.
+
 ## Standalone documentation · 27 December 2026
 
 Checked the standalone build and validation instructions against the scripts. Updated the design and audit proposal for the separate repository. Matched all ten historical test revisions to the same backend trees in the [public histories](HISTORY.md#historical-test-revisions). Documentation review only. No new builds or backend tests ran.

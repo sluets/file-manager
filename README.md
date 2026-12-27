@@ -15,7 +15,7 @@ The [file-manager directory](file-manager/) contains a separate Rust crate and i
 | [backend/src/main.rs](file-manager/backend/src/main.rs) | Validates single-file copy requests, journals operations and handles recovery. |
 | [backend/src/isolated_worker.rs](file-manager/backend/src/isolated_worker.rs) | Restricts the rsync worker to private source and destination aliases. |
 | [backend/src/tree.rs](file-manager/backend/src/tree.rs) | Implements experimental directory-tree copies to a new name. |
-| [build-backend.sh](file-manager/build-backend.sh) | Builds the backend with its own manifest and lockfile. |
+| [build-backend.sh](file-manager/build-backend.sh) | Builds the copy backend and fault interposer offline. Use `--tree` for the separate tree build. |
 | [prepare-rsync.sh](file-manager/prepare-rsync.sh) | Verifies and prepares the pinned repository-local rsync runtime. |
 | [fixtures/copy-v1.json](file-manager/fixtures/copy-v1.json) | Defines registered single-file copy cases. |
 | [run-validation.py](file-manager/run-validation.py) | Runs copy cases, checks operation histories and supports bounded drive testing. |

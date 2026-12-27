@@ -14,6 +14,8 @@ cd "$(git rev-parse --show-toplevel)"
 
 If offline Cargo reports a missing crate, use `./file-manager/build-backend.sh --fetch` to obtain only the locked dependencies in the repository-local cache, subject to the PC's existing network policy. The normal build is offline. Neither script installs packages. If the verified rsync does not load on the home PC, stop and resolve the dependency/version mismatch before running the verification suite. Do not silently select another rsync binary.
 
+After moving a checkout, rebuild both engines before starting new cases. The Rust backend embeds its build-time manifest directory for fixture containment. A binary built in the old checkout will reject journals in the new one. Preserve old binaries and test evidence separately.
+
 ## Local quick qualification first
 
 ```sh
@@ -84,7 +86,7 @@ python3 -B file-manager/run-validation.py readback \
   --run target/file-manager-tests/run-<printed-run-id>
 ```
 
-This reads the retained fixtures, independently compares their manifest and journal identity, verifies guard files and records a separate read-back verdict. It permits a new mount identity when the same verified filesystem/device and fixture inode identities remain valid. An unexpected identity change stops rather than making a guess. A read-back without remount is a logical integrity check; the harness records whether the mount identity changed. A hard power-loss test or actual hot-unplug test is a later controlled VM/removable-media exercise.
+This reads the retained fixtures, independently compares their manifest and journal identity, verifies guard files and records a separate read-back verdict. For a moved local run, the copy and tree readers use the recorded run directory suffix under the current checkout. They require the original device and inode and leave the saved manifest intact. External runs keep their recorded data paths and drive checks. Read-back permits a new mount identity when the same verified filesystem/device and fixture inode identities remain valid. An unexpected identity change stops rather than making a guess. A read-back without remount is a logical integrity check; the harness records whether the mount identity changed. A hard power-loss test or actual hot-unplug test is a later controlled VM/removable-media exercise.
 
 An individual failed soak payload can be recreated in a fresh fixture by using its saved generator recipe:
 
@@ -119,12 +121,10 @@ For the morning review, collect drive-health counters before any remount and aga
 
 ## Round 3 tree-copy qualification · 22 December 2026
 
-The isolated new build avoids modifying the executable already running copy-v1. Build and run repository-local tests with the pinned toolchain and cache:
+Build the tree engine separately from copy-v1. Both runners default to the verified repository-local rsync. The tree build uses `target/file-manager-tree-build/`. Run these commands from the repository root with the pinned toolchain and local cache:
 
 ```sh
-CARGO_HOME="$PWD/target/local-cargo" TMPDIR="$PWD/target/local-tmp" \
-  CARGO_TARGET_DIR="$PWD/target/file-manager-tree-build" \
-  cargo build --offline --locked --release --manifest-path file-manager/backend/Cargo.toml
+./file-manager/build-backend.sh --tree
 python3 -B file-manager/run-tree-validation.py quick
 python3 -B file-manager/run-tree-validation.py bulk --counts 1000 --seeds 20261222
 ```
