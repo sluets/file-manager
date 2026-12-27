@@ -7,7 +7,7 @@
 Use the repository checkout, after synchronizing the source through Git. The file-manager backend is a separate Rust crate with its own lockfile using only the three existing locked dependencies (libc, serde and serde_json). The resident shell build does not need to stop or restart for this test. The required pinned rsync binary is obtained from the signed Arch package archive inside the ignored research folder, with both package and executable SHA-256 verified. No system package installation. Check that the home system can load the same executable and has the pinned Rust toolchain, existing C compiler, Python 3 and GNU sha256sum.
 
 ```sh
-cd <file-manager-checkout>
+cd "$(git rev-parse --show-toplevel)"
 ./file-manager/prepare-rsync.sh
 ./file-manager/build-backend.sh
 ```
@@ -129,12 +129,12 @@ python3 -B file-manager/run-tree-validation.py quick
 python3 -B file-manager/run-tree-validation.py bulk --counts 1000 --seeds 20261222
 ```
 
-The drive workload requires the prior duration-complete PASS and clean-remount read-back, local tree qualification and an expressly authorized drive. The transition helper waits for the prior summary, captures drive-health data, requests normal unmount/remount through UDisks2, rehashes the previous corpus, performs tree quick qualification and runs the next workload. It stops on an unmet prerequisite, so a denied or failed mount requires review. For the historical example below, set `test_mount`, `test_uuid` and `test_serial` from a fresh inventory. Use your own completed prior run ID and verify the drive identity before running the helper.
+The drive workload requires the prior duration-complete PASS and clean-remount read-back, local tree qualification and an expressly authorized drive. The transition helper waits for the prior summary, captures drive-health data, requests normal unmount/remount through UDisks2, rehashes the previous corpus, performs tree quick qualification and runs the next workload. It stops on an unmet prerequisite, so a denied or failed mount requires review. For the historical example below, set `previous_id`, `test_mount`, `test_uuid` and `test_serial` from a fresh inventory. Use your own completed prior run ID and verify the drive identity before running the helper.
 
 ```sh
 systemd-inhibit --what=sleep --mode=block \
   --why="File manager tree qualification and endurance" \
-  bash file-manager/run-home-tree-round.sh 20261221-220909-993c46e8 \
+  bash file-manager/run-home-tree-round.sh "$previous_id" \
   "$test_mount" "$test_uuid" "$test_serial"
 ```
 
