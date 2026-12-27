@@ -1,6 +1,6 @@
 # File manager master validation plan
 
-22 December 2026 · Independent review of checkout `30e9c52` · **Copy-v1 qualification open**
+22 December 2026 · Independent review of [original checkout `30e9c52`](../HISTORY.md#historical-test-revisions) · **Copy-v1 qualification open**
 
 The current engine is suitable for isolated synthetic testing. Keep it there until the loss, cleanup, concurrent-change and recovery cases below pass. The [product design](DESIGN.md), [operation contract](BACKEND-CONTRACT.md), [copy milestone](COPY-MILESTONE.md) and [storage and endurance rules](BACKEND-VALIDATION.md) govern agreed scope. This review combines Grok's scenarios, Claude's revisions and additional implementation findings. Proposed gates and exclusions are review decisions for planning. They grant no permission to modify drives or deploy features.
 

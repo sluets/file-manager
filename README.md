@@ -2,7 +2,7 @@
 
 This project develops a native Rust file manager with a focus on safe file transfers and recovery. The [history](HISTORY.md) covers the 27 revisions imported from the original shell checkout. The [verification ledger](FEATURES.md) and [changelog](CHANGELOG.md) preserve the file-manager entries from the original checkout.
 
-Before running a test, review the [home runbook](file-manager/HOME-TEST-RUNBOOK.md) and local Cargo requirements in [dependencies](DEPENDENCIES.md). The build uses a repository-local Cargo cache. The retained test data and build output under `target/`, pinned rsync under `file-manager/.upstream/` and upstream research under `file-manager/upstream-defects/raw/` are local to this machine.
+Before running a test, review the [home runbook](file-manager/HOME-TEST-RUNBOOK.md) and local Cargo requirements in [dependencies](DEPENDENCIES.md). The build uses its own cache in `target/local-cargo/`. Follow the runbook for a fresh checkout. The retained test data and build output under `target/`, pinned rsync under `file-manager/.upstream/` and upstream research under `file-manager/upstream-defects/raw/` are local to each checkout.
 
 ## File manager
 

@@ -1,5 +1,9 @@
 # Verification ledger
 
+## Standalone documentation · 27 December 2026
+
+Checked the standalone build and validation instructions against the scripts. Updated the design and audit proposal for the separate repository. Matched all ten historical test revisions to the same backend trees in the [public histories](HISTORY.md#historical-test-revisions). Documentation review only. No new builds or backend tests ran.
+
 ## Public history · 27 December 2026
 
 Replaced private device identifiers and local paths in documentation and used a GitHub noreply address throughout the history. Compared the source files and executable modes across all revisions. This review covered Git and documentation. No new backend tests ran.

@@ -16,7 +16,7 @@ See [backend operation contract](BACKEND-CONTRACT.md) for proposed metadata/conf
 
 ## Independent application
 
-The file manager will be a standalone native Rust application, kept in this repository so its design and future source can travel through Git with Shell Lab. It will run in its own process, including after the bar, notification daemon and other resident shell services are consolidated into a single process. It can reuse the existing Rust GUI, renderer, TOML theme definitions and other source components without sharing the resident shell's runtime or memory lifetime.
+The file manager has its own repository and will run as a separate native Rust application. [Shell Lab](https://github.com/sluets/Rust-python-rewrite) hosts the bar, notifications and desktop utilities in one process. The file manager can share a compatible TOML theme format and reuse rendering code while keeping its own build, release and process lifetime.
 
 The file manager and its Open/Save file picker mode will use a common filesystem and UI engine. Desktop portal integration can come after the standalone application is ready. Decide later whether automatic mounting should also operate while no file-manager window is open. Any always-running device worker belonging to the file manager will remain independent of the consolidated shell.
 

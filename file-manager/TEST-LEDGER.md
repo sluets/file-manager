@@ -2,6 +2,8 @@
 
 **Updated 23 December 2026.** The [validation plan](BACKEND-VALIDATION.md#development-and-endurance-sequence) defines the progressive test rounds and [evidence retention requirements](BACKEND-VALIDATION.md#evidence-retention-and-review). This ledger tracks observed runs and acceptance status. Keep historical entries when rerunning tests; append the corrective result and link the failure.
 
+The [revision lookup](../HISTORY.md#historical-test-revisions) connects the original checkout IDs in these records to the public histories. The run IDs and build hashes identify the actual test evidence.
+
 ## Run index
 
 | Date | Machine / filesystem | Test / run ID | Observed result | Evidence |

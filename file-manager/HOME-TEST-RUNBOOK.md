@@ -4,7 +4,7 @@
 
 ## Build on the home machine
 
-Use the repository checkout, after synchronizing the source through Git. The file-manager backend is a separate Rust crate with its own lockfile using only the three existing locked dependencies (libc, serde and serde_json). The resident shell build does not need to stop or restart for this test. The required pinned rsync binary is obtained from the signed Arch package archive inside the ignored research folder, with both package and executable SHA-256 verified. No system package installation. Check that the home system can load the same executable and has the pinned Rust toolchain, existing C compiler, Python 3 and GNU sha256sum.
+Start inside the standalone file-manager checkout. Its build script creates `target/local-cargo/` and `target/local-tmp/` here. The shell checkout has a separate Cargo cache. The file-manager backend is a separate Rust crate with its own lockfile using only the three existing locked dependencies (libc, serde and serde_json). The resident shell build does not need to stop or restart for this test. The required pinned rsync binary is obtained from the signed Arch package archive inside the ignored research folder, with both package and executable SHA-256 verified. No system package installation. Check that the home system can load the same executable and has the pinned Rust toolchain, existing C compiler, Python 3 and GNU sha256sum.
 
 ```sh
 cd "$(git rev-parse --show-toplevel)"
@@ -21,7 +21,7 @@ python3 -B file-manager/run-validation.py qualify
 python3 -B file-manager/run-validation.py quick
 ```
 
-Expected results are a passing checker qualification (16 deliberate sabotage tests and clean controls, plus one handled-failure control and a separate capability-probe sabotage) and 48 passing copy-v1 scenarios. A `RecoveryRequired` case can be a passing fixture when that is the exact expected outcome and the recovery data is preserved. Any unexpected error, hash mismatch, missing fault marker, unsafe worker state, invalid journal or wrong result ends the run with a failing status. The runner prints the directory containing logs and fixtures. To replay one deterministic scenario, for example:
+The original 21 December run covered 48 copy-v1 scenarios. Checkpoint 14 recorded 71 quick cases and 71 journal history audits. Use the [current test ledger](TEST-LEDGER.md) and [master plan](MASTER-VALIDATION.md) to assess coverage. The local batch runner `file-manager/run-local-qualification.sh` builds the backend, runs the current quick suite and audits the resulting histories. A `RecoveryRequired` case can be a passing fixture when that is the exact expected outcome and the recovery data is preserved. Any unexpected error, hash mismatch, missing fault marker, unsafe worker state, invalid journal or wrong result ends the run with a failing status. The runner prints the directory containing logs and fixtures. To replay one deterministic scenario, for example:
 
 ```sh
 python3 -B file-manager/run-validation.py quick --case K08

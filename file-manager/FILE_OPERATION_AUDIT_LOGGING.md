@@ -1,6 +1,6 @@
 # File Operation Audit Logging and Integrity
 
-**Project:** Rust-python-rewrite  
+**Project:** Rust file manager<br>
 **Status:** Proposed — deferred implementation  
 **Date:** 2026-12-23  
 **Revision:** 2 — metadata-only verification, metadata backup boundaries and future undo
